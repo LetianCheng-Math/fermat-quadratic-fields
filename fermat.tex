@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[a4paper,top=24mm,bottom=23mm,hmargin=26mm]{geometry}
+\definecolor{deep}{HTML}{172D45}
+\definecolor{teal}{HTML}{00635B}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Fermat's equation over quadratic fields},
+pdfauthor={Letian Cheng}]{hyperref}
+\ifdefined\barepages\pagestyle{empty}\else\pagestyle{plain}\fi
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathrm{N}}\newcommand{\PP}{\mathbb P}
+\newcommand{\OK}{\mathcal O_K}\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\dd}{\mathrm d}
+\newcommand{\head}[1]{\section{\texorpdfstring{\color{deep}#1}{#1}}}
+\newcommand{\sh}[1]{\par\medskip\noindent{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\linespread{1.105}
+\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\begin{document}
+
+\noindent{\color{teal}\sffamily\small\bfseries DIOPHANTINE EQUATIONS \hfill 16 DECEMBER 2026}\par
+\vspace{4mm}
+{\noindent\color{deep}\bfseries\fontsize{22}{24}\selectfont
+Fermat's equation over\\quadratic fields\par}
+\vspace{2mm}
+\noindent{\large\bfseries\color{deep}Letian Cheng}\par
+\vspace{2mm}
+\noindent\textbf{Abstract.}
+Assuming the spectral height inequality and local first-order rules in two preprints of December 2026, we classify nonzero solutions of Fermat's equation over all quadratic fields for every exponent at least four. A height estimate bounds the equation of the rational line through a point and its conjugate. Its primitive coefficients have absolute value at most 16. An estimate for the norm of a sum handles the case in which different coordinates are small at the two real embeddings.
+
+\head{Statement and scope}
+Write $K$ for a real or imaginary quadratic field. Points are projective and all three coordinates are required to be nonzero. Throughout, the inputs are \cite[Corollary 3.5]{H} and the rules for first coefficients in \cite[Lemma 4.1]{B}. This research draft treats both statements as hypotheses.
+
+\sh{Main claim}
+For a prime $p\ge 5$, every point over $K$ with nonzero coordinates on
+\[
+                   X^p+Y^p+Z^p=0
+\]
+is a permutation of $(1:\omega:\omega^2)$, where $\omega$ is a primitive cube root of unity. In particular $K=\Q(\sqrt{-3})$ if such a point exists. The assertion for $p=5,7,11,13$ is classical by Gross--Rohrlich and Tzermias \cite[p.~876]{FS}. We treat all $p\ge17$ together.
+
+\sh{All exponents}
+For $x^n+y^n=z^n$, $n\ge4$, the full list is as follows.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If $n=4$ and $K=\Q(\sqrt{-7})$, take $z=1$ and $(x,y)=((1+\sqrt{-7})/2,(1-\sqrt{-7})/2)$, up to independent signs and exchange.
+\item If $(n,6)=1$ and $K=\Q(\sqrt{-3})$, take $z=1$ and let $x,y$ be the two primitive sixth roots of unity, in either order.
+\end{itemize}
+Indeed, Aigner's results for $4,6,9$ give the quartic list and exclude the latter two exponents \cite[p.~1]{JR}. A proper multiple of four would require a proper power in $\Q(\sqrt{-7})$ of norm $2$, which is impossible since the norm before exponentiation would be rational. For a prime $p\ge5$ dividing $n$, apply the claim to $x^{n/p},y^{n/p},-z^{n/p}$. The ratios $x/z,y/z$ are roots of unity. Their $n$th powers must be the two primitive sixth roots, which in $\mu_6$ requires $(n,6)=1$. This also proves the converse. Over $\Q(i)$ the classical cubic case \cite[discussion before Corollary 1.2]{T} completes the exclusion for every $n\ge3$.
+
+\clearpage
+\head{A small line through the conjugate points}
+Let $p\ge17$ be prime. Scale a solution to $x,y,z\in\OK$ with $x^p+y^p+z^p=0$. For the two embeddings $\sigma_i$ of $K$, write $u_i=\sigma_i(u)$ and $R_i=\max(|x_i|,|y_i|,|z_i|)$. Set
+\[
+ I=(x,y,z),\qquad h=\tfrac12\log\frac{R_1R_2}{\N I},
+ \qquad D=|\operatorname{disc}K|.
+\]
+Here $\N I=[\OK:I]$. Each $q(u)=|u_1u_2|/\N I$, for $u=x,y,z$, is a positive integer. If any of them exceeds one then $h\ge(\log2)/2$.
+
+If all three are one, all three principal ideals equal $I$. The ratios are units. In the imaginary case they are roots of unity. Three unit vectors summing to zero form the equilateral configuration, and raising to the $p$th power permutes the roots of unity in $K$. This gives the stated points. In the real case let $t=x/y$. If $t=\pm1$, $1+t^p$ cannot be a unit. Otherwise $t$ is a real quadratic unit and the larger modulus of its conjugates is at least $(1+\sqrt5)/2$ by its integral trace and norm $\pm1$. Thus $|\operatorname{Tr}(t^p)|>3$, whereas $|\N(1+t^p)|=1$ would give $|\operatorname{Tr}(t^p)|\le3$.
+
+Henceforth $h\ge(\log2)/2$. No two coordinates have rational ratio. Otherwise the $p$th power of the remaining ratio would be rational. Dividing the ratio by its conjugate would give a $p$th root of unity in $K$, necessarily $1$. All ratios would be rational, contrary to Fermat's last theorem over $\Q$.
+
+\sh{The estimate to be proved}
+Sections 3--6 give the inequality
+\begin{equation}\label{main}
+           (\lambda p-.0651)h < 1.042+\tfrac14\log D,
+             \qquad \lambda=\frac{947}{15000}.
+\end{equation}
+The field term matters. A larger discriminant allows a larger point, but it also increases the determinant of a basis of the coordinate ideal.
+
+\sh{The determinant calculation}
+Choose a $\Z$-basis of $I$. Write $d(u,v)$ for the determinant of the coordinate columns of $u,v$ in this basis. The embedding matrix of the basis has determinant of absolute value $\sqrt D\,\N I$, so
+\[
+ 0<|d(u,v)|=\frac{|u_1v_2-u_2v_1|}{\sqrt D\,\N I}
+      \le \frac{2e^{2h}}{\sqrt D}.
+\]
+The alternating minors give $d(y,z)x+d(z,x)y+d(x,y)z=0$. Write $L$ for the largest absolute coefficient after dividing by the common gcd. Eliminate $D$ using \eqref{main} to obtain
+\begin{equation}\label{L}
+             (\lambda p-1-.0651)h+\tfrac12\log(L/2)<1.042 .
+\end{equation}
+Since $17\lambda-1-.0651=49/6000>0$, we have $L<2e^{2.084}<17$. As $L\ge1$ and $h\ge(\log2)/2$, inequality \eqref{L} also forces $p<83$. The argument does not require $I$ to be principal.
+
+\clearpage
+\head{Keeping two large coordinates}
+For $u$ among $x,y,z$ define
+\[
+ H_u=\tfrac12\log q(u)
+      = h-\tfrac12\sum_{i=1}^2\log\frac{R_i}{|u_i|}.
+\]
+We will measure two of the three terms of the equation at the finite places. Their total contributions depend on these individual norms. We can label the coordinates so that
+\begin{equation}\label{choose}
+              pH_x\ge ph-\log2,\qquad
+              pH_y\ge (p-1)h-\log2.
+\end{equation}
+
+\sh{Choosing the coordinates}
+At each embedding mark one smallest coordinate. For imaginary $K$ make the same choice twice. Each unmarked coordinate $u$ satisfies
+\[
+                         |u_i|^p\ge R_i^p/2
+\]
+at that embedding, by the triangle inequality applied to the largest term. There is always a coordinate unmarked at both embeddings. Call it $x$. This gives the first inequality in \eqref{choose}. If the same coordinate is marked twice, choose the other unmarked coordinate as $y$, giving even $pH_y\ge ph-\log2$.
+
+\sh{Different minima at the real embeddings}
+It remains to consider real $K$ when different coordinates are marked. Call the marked coordinate at the first embedding $y$, and at the second $z$. Then $|y_2|^p\ge R_2^p/2$. The other two terms at the first embedding, $x_1$ and $z_1$, have opposite signs. Otherwise the absolute value of $x_1^p+z_1^p$ would exceed $|y_1|^p$. Since $p$ is odd and $\max(|x_1|,|z_1|)=R_1$,
+\[
+ |y_1|^p=\big|\,|x_1|^p-|z_1|^p\,\big|
+      \ge R_1^{p-1}|x_1+z_1|.
+\]
+The last inequality keeps just the leading term in the difference of powers. Now $x+z$ is a nonzero element of $I$, because $y\ne0$. Its norm has absolute value at least $\N I$, while $|x_2+z_2|\le2R_2$. Thus
+\[
+ 1\le\frac{|x_1+z_1|\,|x_2+z_2|}{\N I}
+   \le 2e^{2h}\left(\frac{|y_1|}{R_1}\right)^p.
+\]
+Taking logarithms and using the bound at the second embedding proves
+\[
+ ph-pH_y
+ \le \tfrac12(2h+\log2)+\tfrac12\log2=h+\log2,
+\]
+as required. This is the only extra loss for real fields. Its coefficient in \eqref{main} is $.0651$, leaving the positive margin in \eqref{L} even for $p=17$.
+
+\sh{Notation for the comparison}
+With this ordering fix $B=x^p$, $C=y^p$, $A=-z^p=B+C$ and $M_i=R_i^p$. The argument below uses $|B_i|,|C_i|\le M_i$ separately at each embedding. No ordering of the two terms is needed there.
+
+\clearpage
+\head{The comparison on the projective line}
+We use the dihedral construction from \cite[\S3]{B} and the normalization of \cite[\S2]{Hot}. Work in a finite Galois extension $E/\Q$ containing $K,\omega$ and the choices
+\[
+ r^2=-B/C,\qquad U^3=(1+r)/(1-r),\qquad
+ P=[1-U:\omega-\omega^2U].
+\]
+Here $r\ne0,\pm1$. All six choices are allowed.
+
+The mark $P$ is nonrational. Indeed, if $P=[s:t]$ with $s,t\in\Q$, then $U=(s\omega-t)/(s\omega^2-t)$ lies in $\Q(\omega)$ with conjugate $U^{-1}$. Thus $r=(U^3-1)/(U^3+1)$ has rational square, forcing $B/C$ and then $x/y$ to be rational.
+
+Write $v(\ell)=1$ for $v\mid\ell$, $n_v=[E_v:\Q_\ell]/[E:\Q]$. Take $L_0\in\mathrm{SL}_2(\mathbb R)$ with
+\[
+ L_0L_0^{\mathsf t}=\frac2{\sqrt3}
+    \begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+For a row $R$, use $h_*( [R])=\av_\sigma\log\|\sigma(R)L_0\|_2-
+\sum_{\ell,v\mid\ell}n_v\min_i v(R_i)\log\ell$.
+
+\sh{Upper bound}
+Enlarging $E$ if necessary, multiply the row for $P$ by $\mu$ with $\mu^3=1-r$, so $(\mu U)^3=1+r$. Its minimum valuation is at least $\min(0,v(r))/3=(b_v-v(C))/6$, where $b_v=\min(v(A),v(B),v(C))$. This uses $\min(v(B),v(C))=b_v$. The two rows $(1,\omega)$ and $(1,\omega^2)$ are orthogonal for this metric, each of length $3^{1/4}$. Above each embedding $i$,
+\[
+ |1-r|^{2/3}+|1+r|^{2/3}\le2(1+|r|^2)^{1/3}
+                    \le 2(2M_i/|C_i|)^{1/3}.
+\]
+Taking logarithms gives an archimedean contribution at most
+$\tfrac14\log3+\tfrac23\log2+\tfrac16\av_i\log(M_i/|C_i|)$.
+The finite term is at most $\tfrac16(\av_i\log|C_i|-\tfrac p2\log\N I)$ by the product formula and $\sum_{\ell,v\mid\ell}n_v b_v\log\ell=\tfrac p2\log\N I$. Hence
+\begin{equation}\label{arch}
+             h_*(P)\le ph/6+\tfrac14\log3+\tfrac23\log2.
+\end{equation}
+
+\sh{Lower bound}
+At each place write $P=[\alpha+s\beta]$ in a basis of $\Z^2$. Use $v(s)\ge c\ge0$, $v(\partial s)\ge d$, $d\le c$, with the first coefficient $\partial$ of \cite[\S4]{B}. For $w\ge0$, $S\ge\max(0,h_*([\alpha]))$, set
+\[
+ G(c,d,w;S)=\frac34\left(\int_1^3\min\{wu,d,2c-wu\}
+                   \frac{\dd u}{u^2}-Sw\right).
+\]
+In \cite[Corollary 3.5]{H} take $T=3$, sign $+1$, and input $(c,d,w)\log\ell$ at $v$. Use zero triples outside the finite set specified below. Evaluate the maximum from below at that weight and divide by two. Since $1/(2(1-1/3))=3/4$, we get
+\begin{equation}\label{global}
+        \sum_{\ell,v\mid\ell}n_vG_v\log\ell
+        \le h_*(P)+K_+(3)/2 < h_*(P)-.426 .
+\end{equation}
+Here $G_v=G(c,d,w;S)$. At $w=0$ this is $\min(0,d)/2$.
+
+For $F(t)=t\log t$ the constant is
+\[
+ K_+(3)=-\gamma-\log(2\pi)+\tfrac32\left(
+ -F(1/3)-F(2/3)+\frac{F(2)-2F(4/3)+F(2/3)}{2}
+ +\frac{\log2}{3}\right).
+\]
+Only the prime power $2$ contributes, and $\gamma$ is Euler's constant.
+
+\clearpage
+\head{Local estimates and odd primes}
+Locally divide $A,B,C$ by a term of least valuation. This preserves $A/C,B/C$ and stays in $K$. At most one term has positive order $m$. It then satisfies $m\ge p/e$, with $e$ the ramification index in $K$ at $\ell$. We use $m_B=v(B)-b_v$, $m_C=v(C)-b_v$ in the original coordinates. The lower bound on $m$ follows since $A,B,C$ are signed $p$th powers and the value group of $K$ is $(1/e)\Z$. Put $g_0=.1647$, $g_1=.0651$. We will obtain
+\begin{equation}\label{local}
+ G_v\ge g_0m_B+g_1m_C-\tfrac14\ord_\ell D-.52\,{\bf1}_{\ell=3}.
+\end{equation}
+
+\sh{Rules for first coefficients}
+Write $\partial\log t=(\partial t)/t$. By \cite[Lemma 4.1]{B} products differentiate exactly with compatible choices. Changing the choice changes $\partial\log t$ by an integral term. A polynomial relation on integral arguments with $\Z_\ell$ coefficients differentiates modulo integral error. Thus quotient differentiation modulo integral error is valid for unit denominators. For products we use $\partial\log(fg)\equiv\partial\log f+\partial\log g$ modulo integral elements, even for nonunits. In a tame field of index $e'$ one has $v(\partial\log t)\ge-1$ for $t\ne0$, and $v(\partial t)\ge\max(v(t)-1,-1+1/e')$ for integral $t$.
+
+\sh{Flags}
+For $B$ or $C$ of positive order put respectively $j=0$ or $1$, and $Z=r$ or $1/r$. Thus $v(Z)=m/2$ and $(-1)^jU^3=(1+Z)/(1-Z)$. Take the direction at a nearby $\xi$ with $\xi^3=(-1)^j$. The directions $[1-\xi:\omega-\omega^2\xi]$ are $[0:1],[1:-1],[1:0]$ for $j=0$, and $[2:-1],[1:1],[1:-2]$ for $j=1$. Their charges are $S_j=\tfrac12\log(2/\sqrt3)+\tfrac j2\log3$. With $\rho=\omega-\omega^2$ and $a(V)=\min(v(1-V),v(\rho))$, the determinant against a primitive target gives
+\begin{equation}\label{flag}
+ v(s)=v(U-\xi)+v(\rho)-a(U)-a(\xi)
+\end{equation}
+whenever the right side is positive. Indeed $a(V)$ is the minimum valuation of the two row entries. After primitive scaling the target component is a unit whenever the transverse component has positive valuation.
+
+\sh{Primes $\ell\ge5$}
+For a measured term $B$ or $C$, simple-root lifting gives $v(U-\xi)=m/2$. The local field generated by $K,r,U,\omega$ is tame (successive degrees at most three), so \eqref{flag} gives $c=m/2$, $d=c-1$. The first two rows of the table on page~\pageref{table} apply. If $A$ has positive order, take $V=U$ or $U^{-1}$ of valuation $m/3>1$. The coefficient of $V$ is integral. In a chart of $P$ the coordinate is an integral fractional linear function of $V$ with unit denominator, so $G_v=0$ is available. With three units, adjoining $r,U,\omega$ is unramified over the local base. Applying the tame bound to an integral chart costs zero if $e=1$ and at most $1/4$ if $e=2$.
+
+\sh{At three, measured terms}
+Here $v(\rho)=1/2$. Set $W=(-1)^jU$. The equation for $t=(W-1)/\rho$ reads
+\[
+              t^3-\rho t^2-t=(W^3-1)/\rho^3.
+\]
+The right side has valuation $(m-3)/2>0$ in the tame field generated locally by $K,r,\omega$. The simple root at zero lifts with exactly that valuation. Multiplication by the cube roots of unity gives all branches in that same tame field. Thus $v(U-\xi)=m/2-1$. Since $a(U)=a(\xi)=(1-j)/2$, \eqref{flag} gives $c=m/2-3/2+j$. We may take $d=c-1$.
+
+\clearpage
+\sh{At three, the other cases}
+If the three terms are units, $1\pm r$ are units, $U$ does not reduce to $1$, and $r$ belongs to an unramified extension of the local base. Thus $U^3$ belongs to that tame field and $v(\partial(U^3))\ge-1+1/e$. The product rule gives $v(\partial U)\ge-2+1/e$. If $A$ has positive order, take $V=U$ or $1/U$ of valuation $m/3$. One of $1\pm r$ is a unit and $V^3=(A/C)/(1\pm r)^2$ with that sign. Its logarithmic coefficient has valuation at least $-1$ by tameness, hence $v(\partial V)\ge m/3-2$. In the unit case put $V=U$. In both cases use the affine coordinate $(\omega-\omega^2 V)/(1-V)$, interchanging $\omega,\omega^2$ on inversion. Modulo integral error the coefficient of $\partial V$ is $\pm\rho/(1-V)^2$, of valuation $1/2$. Both $\partial\omega$ and $\partial(\omega^2)$ have valuation at least $-1/2$. Therefore $d=-1$ suffices at zero weight, with cost at most $1/2$.
+
+\head{The prime two and the numerical bounds}
+For $t\in K^\times$ we have $v(\partial\log t)\ge-2$ at $2$. In the ramified case take a uniformizer $\pi$ with Eisenstein polynomial $X^2+aX+b$. Since $v(2\pi+a)\le3/2$, differentiation gives $v(\partial\pi)\ge-3/2$. The integral basis $1,\pi$ gives the same bound for units. Factoring out powers of $\pi$ gives the assertion. One may take $\pi=\sqrt d$ or $1+\sqrt d$ for squarefree $d$ with $K=\Q(\sqrt d)$, according as $d$ is even or odd in the ramified case. If unramified, the bound is $-1$ by tameness. Write $b=2$ in the ramified case and $b=1$ otherwise.
+
+\sh{Measured terms}
+We have $v(\partial\log Z)\ge-b-1$ by squaring. Then $v(\partial Z)\ge m/2-b-1>0$. Differentiating the unit quotient for $U^3$ gives $v(\partial U)\ge0$. The roots $\xi$ are distinct modulo two. For the matching root,
+\[
+ (-1)^j\prod_{\xi^3=(-1)^j}(U-\xi)=2Z/(1-Z).
+\]
+The two unit factors and $1-Z$ have integral first coefficients. Since $v(\partial\log 2)\ge-1$, taking logarithmic coefficients of this product gives $v(U-\xi)=1+m/2$ and $v(\partial\log(U-\xi))\ge-b-1$. To see that this bound passes to $s$, write $R(V)=(1-V,\omega-\omega^2V)$ and use
+\[
+       s=\frac{\det(\alpha,R(U))}{\det(R(U),\beta)}.
+\]
+The numerator is $U-\xi$ times an unramified unit since $v(\rho)=0$. The denominator is a unit with integral first coefficient since $\partial U$ is integral. This proves $c=1+m/2$ and $d=m/2-b$. In the unramified case one can lower $c$ to $m/2$.
+
+\sh{Unmeasured term}
+If $A$ has positive order, the valuations of $1\pm r$ are $1,m-1$, since their product has valuation $m>2$ and their sum is $2$. Write $V=U^{\pm1}$ of valuation $(m-2)/3$. Then $V^3=(A/C)/(1\pm r)^2$ using the factor of order one. From $v(\partial r)\ge-b-1$ we get $v(\partial\log(1\pm r))\ge-b-2$. In $3\partial\log V\equiv\partial\log(A/C)-2\partial\log(1\pm r)$ modulo integral terms, the factor $2$ restores one unit of valuation. Hence $v(\partial\log V)\ge-b-1$. Consequently
+\[
+                    v(\partial V)\ge(m-2)/3-b-1 .
+\]
+This is positive for $e=1$ and at least $-5/6$ for $e=2$. At two the matrix defining the mark has unit determinant. Since $\omega$ is unramified, the chart with denominator $1-V$ thus costs at most $5/12$ in the latter case, covered by $\ord_2 D/4\ge1/2$.
+
+\clearpage
+\sh{Three units at two}
+This forces the base to be unramified since in $\mathbb F_2$ three nonzero elements cannot sum to zero. Now $1\pm r$ are units and $v(\partial r)\ge-1$ by differentiating $r^2$ in the sense of the product rule, since $-B/C$ is an unramified unit. The coefficient $2/(1-r)^2$ in the derivative of $U^3$ gives $v(\partial U)\ge0$. At least one entry of the row is a unit. Use it as denominator to get $c=d=w=0$.
+
+\sh{Verifying the rates}\label{table}
+For a measured term write $m_0$ for the threshold in the table. All entries are exact rationals. Each row gives $G(c,d,w_j;S_j)>g_jm_0-E$ at $m=m_0$ for both $j=0,1$. The first row also applies at two when unramified.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Place & $m_0$ & $c$ & $c-d$ & $w_0$ & $w_1$ & $E$\\
+\midrule
+$\ell\ne3,\ e=1$ & $17$ & $m_0/2$ & 1 & 4.70&3.57&0\\
+$\ell\ge5,\ e=2$ & $17/2$ & $m_0/2$ & 1 &2.30&1.75&.25\\
+$\ell=2,\ e=2$ & $17/2$ & $1+m_0/2$ & 3 &2.09&1.21&.50\\
+$\ell=3,\ e=1$ & $17$ & $m_0/2-3/2+j$ & 1 &3.86&3.36&.52\\
+$\ell=3,\ e=2$ & $17/2$ & $m_0/2-3/2+j$ & 1 &1.43&1.48&.77\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m>m_0$, both available bounds $c,d$ increase by $(m-m_0)/2$. Add the first row scaled by $(m-m_0)/17$ to the threshold data, including the weight. Indeed, the added $c,d$ are $(m-m_0)/2$ and $15(m-m_0)/34$, respectively. The minimum of linear forms is superadditive and positively homogeneous, so this adds at least $g_j(m-m_0)$. Together with the zero-weight estimates, this proves \eqref{local}.
+
+For reproducibility put $u=d/w$ and $v_*=\min(3,(2c-d)/w)$. In the table $1\le u\le v_*\le 3$. Integration gives
+\[
+ \frac43 G=w\left(\log(uv_*/3)-S_j\right)
+              +d(1/u-1/v_*)+2c(1/v_*-1/3).
+\]
+The smallest surplus in the ten tests exceeds $.0015$. The program \texttt{bounds.py} encloses the logarithms by rationals. A separate check in \texttt{audit.py} substitutes $t=1/u$ and sums lower bounds on $2^{18}$ intervals for $\min(w/t,d,2c-w/t)$.
+
+\sh{Summation}
+The places above each prime have total weight one. By \eqref{choose},
+\begin{align*}
+ \sum_{\ell,v\mid\ell}n_vm_B\log\ell &=pH_x\ge ph-\log2,\\
+ \sum_{\ell,v\mid\ell}n_vm_C\log\ell &=pH_y\ge ph-h-\log2.
+\end{align*}
+Combine \eqref{arch}, \eqref{global} and \eqref{local}. With $\lambda=g_0+g_1-1/6$ we obtain
+\begin{align*}
+ (\lambda p-g_1)h-\tfrac14\log D
+ &< \tfrac14\log3+\tfrac23\log2-.426+(g_0+g_1)\log2+.52\log3\\
+ &<1.042 .
+\end{align*}
+This proves \eqref{main}. The common ideal has disappeared from the estimate, and the only field term cancels in \eqref{L}.
+
+\clearpage
+\head{The finite calculation}
+By \eqref{L}, a remaining solution yields a primitive relation $ax+by+cz=0$, with $1\le|a|\le |b|\le c\le16$ after reordering and a common change of sign. Hence $T=x/y$ is a quadratic irrational root of
+\begin{equation}\label{poly}
+                  F(T)=c^p(T^p+1)-(aT+b)^p.
+\end{equation}
+Its minimal polynomial over $\Q$ is an irreducible quadratic. In the finite calculation we no longer impose the ordering from Section~3. We need only show that every such factor is proportional to $T^2+T+1$. That factor would give $x/y=\omega^{\pm1}$ and $(z/y)^p=-1-(x/y)^p$ a root of unity. Then $z/y$ is a root of unity too, contrary to $h>0$.
+
+\sh{Certificate over finite fields}
+The program \texttt{lines.cpp} runs over all sign choices and all primes $17\le p<83$. When $a=c$ and $b=-c$, exchange $x,y$ to obtain a line already checked. Strip off $T$ if $b=c$ and $T+1$ if $a=b$. For $a=b=c$, remove $T^2+T+1$ once if $p\equiv2\pmod3$ and twice if $p\equiv1\pmod3$. These divisibilities follow by substitution and differentiation. Here $a=c$ also cancels the leading term of \eqref{poly}, leaving degree $p-1$ before the divisions.
+
+For the resulting polynomial $f$ the program finds a prime $s$ with
+\[
+ s\nmid\operatorname{lc}(f),\qquad
+       \gcd_{\mathbb F_s[T]}(f,T^{s^2}-T)=1 .
+\]
+By Gauss's lemma any quadratic factor over $\Q$ would retain degree two modulo $s$ and have a root in $\mathbb F_{s^2}$. Thus this test excludes it. The prime list is
+\[
+ 17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79.
+\]
+All $16\cdot2607=41712$ tests pass. The largest witnessing prime is $223$.
+
+\sh{Independent computation}
+The program \texttt{factor.py} eliminates the coordinate with the smallest absolute coefficient instead. It keeps all ties, so it checks $16\cdot2608=41728$ polynomials. It factors in $\Z[T]$ using FLINT, multiplies the factors back, and checks all irreducible quadratic factors. The only quadratic is $T^2+T+1$, appearing on the equal-coefficient line for each prime. This finishes the deduction of the main claim under the stated inputs. \hfill$\square$
+
+\sh{What has been checked}
+The two computations test only the line restriction. The numerical bounds are checked by \texttt{bounds.py} and \texttt{audit.py}. The geometric and local arguments are given above in ordinary mathematics. The calculations do not test the validity of the external preprints. No Lean verification or external review of this deduction is claimed.
+
+\sh{Reproduction}
+Run \texttt{python bounds.py} without optimization. Compile \texttt{lines.cpp} with \texttt{g++ -std=c++17 -O3 lines.cpp -o lines} and run the executable with assertions enabled. Run \texttt{python audit.py} and \texttt{python factor.py} with \texttt{python-flint} 0.9.0. The comparison with the original integer polynomial uses exact coefficients throughout.
+
+\clearpage
+\head{Context and sources}
+Aigner studied the quartic over quadratic fields in 1934. For the other small exponents see \cite[p.~876]{FS}. Debarre and Klassen \cite[pp.~5--6 of the linked version]{DK} discuss the low-degree points on Fermat curves. In the formulation of \cite[p.~940]{TZ}, must every point of degree at most $p-2$ on the Fermat curve of prime degree $p\ge5$ lie on $X+Y+Z=0$? Section~1 deals only with points of degree at most two.
+
+Freitas and Siksek \cite{FS} and Turca\c{s} \cite{T} treat individual real and imaginary quadratic fields, respectively, the latter under modularity hypotheses. Recent manuscripts \cite{M} give full classifications over $\Q(i)$ and $\Q(\sqrt{-3})$. The classification on the line $x+y=1$ is also available \cite{E}. The line through a point and its conjugate need not be specified in advance in the calculation of Section~7.
+
+Mok and Zheng \cite[Theorem 2]{MZ} obtain $(p/75-4)h\le\tfrac12\log D+\tfrac12\log2+15$ in degree two. Their work also uses a degree-six cover and a spectral comparison. Here the norm estimate in Section~3 lets us count two coordinates. The resulting coefficient in \eqref{L} is positive already at $p=17$. The cover and the single-interval comparison follow \cite{B,H,Hot}. The argument assumes the cited height and local inputs throughout. No priority claim is made.
+
+\begingroup\small
+\linespread{1.01}\selectfont
+\begin{thebibliography}{MZ}
+\setlength{\itemsep}{2pt}
+\bibitem[B]{B} OpenAI.
+\src{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal's conjecture and primes of order three}.
+Preprint, 14 December 2026. See \S3 and Lemma 4.1.
+\bibitem[DK]{DK} O.~Debarre and M.~J. Klassen.
+\src{https://www.math.ens.psl.eu/~debarre/26.pdf}{Points of low degree on smooth plane curves}.
+\emph{J. Reine Angew. Math.} \textbf{446} (1994), 81--87.
+\bibitem[E]{E} eliottcassidy2000/math.
+\src{https://github.com/eliottcassidy2000/math/blob/6b484f7fe412defac7ad1ed5217860cd56c5cdc5/05-knowledge/results/nemenyi_generalized_fermat_all_quadratic_collinear_points_20261212.md}{All quadratic points on the marked Fermat line, at every exponent}. Research note, 12 December 2026.
+\bibitem[FS]{FS} N.~Freitas and S.~Siksek.
+\src{https://msp.org/ant/2015/9-4/ant-v9-n4-p03-s.pdf}{Fermat's last theorem over some small real quadratic fields}.
+\emph{Algebra Number Theory} \textbf{9} (2015), 875--895. See the discussion of small exponents on p.~876.
+\bibitem[H]{H} OpenAI.
+\src{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line}.
+Preprint, 14 December 2026. See Corollary 3.5.
+\bibitem[Hot]{Hot} K.~Z.-U. Hotta.
+\src{https://hexagonmath.org/pdf/2612.02415v1}{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan conjecture}. Preprint, 15 December 2026.
+\bibitem[JR]{JR} M.~Jones and J.~Rouse.
+\src{https://users.wfu.edu/rouseja/cv/jonesrouse.pdf}{Solutions of the cubic Fermat equation in quadratic fields}.
+See the introductory account of Aigner's results.
+\bibitem[M]{M} Multi-DAC/releases.
+Fermat's last theorem over
+\src{https://github.com/Multi-DAC/releases/tree/bc96c4a913c8b48defa337f8e408ba95dfdad09b/math/Number\%20Theory/fermat-over-q-i}{$\Q(i)$}
+and over
+\src{https://github.com/Multi-DAC/releases/tree/7d1fc08c44acfa5ad8488e10a365f2479cbbfb7a/math/Number\%20Theory/fermat-over-q-sqrt-minus-3}{$\Q(\sqrt{-3})$}. Two manuscripts and verification files, 15 December 2026.
+\bibitem[MZ]{MZ} C.~P. Mok and H. Zheng.
+\src{https://hexagonmath.org/2612.02640v1}{A spectral height bound and Fermat's equation over $\Q(\zeta_p)$}. Hexagon 2612.02640v1, 16 December 2026.
+\bibitem[T]{T} G.~C. Turca\c{s}.
+\src{https://arxiv.org/abs/1908.11690}{On Serre's modularity conjecture and Fermat's equation over quadratic imaginary fields of class number one}. See also
+\src{https://doi.org/10.1007/s40993-018-0117-y}{On Fermat's equation over some quadratic imaginary number fields}, \emph{Res. Number Theory} \textbf{4} (2018), article 24.
+\bibitem[TZ]{TZ} P.~Tzermias.
+\src{https://doi.org/10.1090/S0002-9947-03-03454-8}{Low-degree points on Hurwitz--Klein curves}.
+\emph{Trans. Amer. Math. Soc.} \textbf{356} (2004), 939--951. See p.~940 and Theorem 1.2.
+\end{thebibliography}
+\endgroup
+\end{document}

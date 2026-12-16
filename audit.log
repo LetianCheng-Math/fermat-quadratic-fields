@@ -1,0 +1,14 @@
+The six primitive directions and their metric norms agree.
+prime=5 e=1 j=0 certified margin above 0.0015, lower estimate 0.001985850
+prime=5 e=1 j=1 certified margin above 0.0015, lower estimate 0.001574169
+prime=5 e=2 j=0 certified margin above 0.0015, lower estimate 0.175965255
+prime=5 e=2 j=1 certified margin above 0.0015, lower estimate 0.193777536
+prime=2 e=2 j=0 certified margin above 0.0015, lower estimate 0.107942876
+prime=2 e=2 j=1 certified margin above 0.0015, lower estimate 0.290817007
+prime=3 e=1 j=0 certified margin above 0.0015, lower estimate 0.008166004
+prime=3 e=1 j=1 certified margin above 0.0015, lower estimate 0.451818343
+prime=3 e=2 j=0 certified margin above 0.0015, lower estimate 0.135212133
+prime=3 e=2 j=1 certified margin above 0.0015, lower estimate 0.637297488
+K_+(3)/2 = [-0.4260619083532062717622580778857510085056164728 +/- 3.69e-47]
+Additive bound after rounding K_+(3)/2 up to -0.426 = [1.0413148047404167674232401882468848133059844166 +/- 4.24e-47]
+Verified L <= 16 and p < 83.
