@@ -1,4 +1,5 @@
-K_+(3)/2 upper -0.4260608666891435
+upper bound on spectral constant 0.5341726277416037
+stability margin at ph=31 exceeds 0.0967808640924788
 m=17   j=0 c=17/2  d=15/2  w=4.70 approx gain 2.80189291  approx deficit -0.00199291  limit 0
 m=17   j=1 c=17/2  d=15/2  w=3.57 approx gain 1.10827907  approx deficit -0.00157907  limit 0
 m=17/2 j=0 c=17/4  d=13/4  w=2.30 approx gain 1.32591774  approx deficit 0.07403226  limit .25
@@ -9,5 +10,12 @@ m=17   j=0 c=7     d=6     w=3.86 approx gain 2.28807146  approx deficit 0.51182
 m=17   j=1 c=8     d=7     w=3.36 approx gain 1.03852284  approx deficit 0.06817716  limit .52
 m=17/2 j=0 c=11/4  d=7/4   w=1.43 approx gain 0.76516295  approx deficit 0.63478705  limit .77
 m=17/2 j=1 c=15/4  d=11/4  w=1.48 approx gain 0.42064870  approx deficit 0.13270130  limit .77
-additive constant upper 1.0413148047404168 lambda 947/15000
-Passed: max primitive coefficient <= 16 and p < 83.
+additive constant upper 2.001614804740417 lambda 947/15000
+p >= 17 : L <= 110
+p >= 19 : L <= 65
+p >= 23 : L <= 32
+p >= 29 : L <= 16
+p >= 41 : L <= 8
+p >= 61 : L <= 4
+p >= 83 : L <= 2
+All rational comparisons passed.

@@ -1,59 +1,55 @@
 # Fermat's equation over quadratic fields
 
-**Letian Cheng** · 16 December 2026 · Conditional research draft
+**Letian Cheng** · Research draft · 17 December 2026
 
-[Read the paper](QuadraticFermat.pdf) · [LaTeX source](fermat.tex)
+[Read the paper](QuadraticFermat.pdf) · [LaTeX source](fermat.tex) · [Earlier conditional draft](https://github.com/LetianCheng-Math/fermat-quadratic-fields/blob/6c7919c7986d0d8d4c492285e22a7430dc15586a/QuadraticFermat.pdf)
 
-The note gives a conditional classification of nonzero projective solutions over all real and imaginary quadratic fields for every exponent at least four. The new argument in this draft concerns primes at least 17. The other cases use the classical results cited in the note.
+This draft proposes a classification of solutions of $x^n+y^n=1$ with $xy\ne 0$ over all real and imaginary quadratic fields for $n\ge 4$. Up to exchanging the coordinates, the list is as follows.
 
-## Scope and assumptions
+- For $n=4$ over $\mathbb{Q}(\sqrt{-7})$, the two coordinates are $(1+\sqrt{-7})/2$ and $(1-\sqrt{-7})/2$, with independent signs.
+- For $\gcd(n,6)=1$ over $\mathbb{Q}(\sqrt{-3})$, the coordinates are the two primitive sixth roots of unity.
 
-The deduction assumes the following two preprint statements. The links fix a single source revision. The SHA-256 values below refer to the raw bytes of each linked TeX source.
+The new argument treats prime exponents $p\ge 17$. The small exponents use the classical results cited in the paper. The proof uses a spectral inequality already formalised in Lean. The deduction for quadratic fields is a written argument with finite computations. It has not been independently refereed or formalised in Lean.
 
-* [Absolute spectral height inequalities on the projective line](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex), Corollary 3.5, two layers on one interval. Use the positive sign at T = 3 and divide the inequality by two.
-  `4d673ba425def965b955bb45a11b4313a7dc436b6a56e2169c65fb58eb5eb98e`
-* [Beal's conjecture and primes of order three](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex), Lemma 4.1 on first-order coefficients. The construction of the auxiliary point follows section 3.
-  `186ac2dc0717c50f642fd5b5fdaaec4adc0c780364b2fba8fad68e2726288c8a`
+## What changed
 
-The integer assertion of Beal's conjecture alone does not supply the height inequality for algebraic points. This draft does not establish either external input. The proof has not been formally verified or externally refereed. No priority claim is made. The question of points of degree greater than two remains outside the argument.
+The draft cites the Lean theorem OAI.NumberTheory.Beal.Spectral.inequality at revision d8a83e95f2784780115951f4e26343f0de305676. It does not assume the written spectral height corollary or the first-coefficient lemma from the earlier draft.
 
-## Reading guide
-
-1. Page 2 uses the discriminant of the coordinate ideal to eliminate the field term. The remaining height coefficient at p = 17 is 49/6000.
-2. Page 3 uses the norm of a sum when the smallest coordinates at the two real embeddings differ. This loses at most one copy of the height in the estimate for the second measured term.
-3. Pages 4–7 establish the proposed height inequality. The sensitive steps for review are the scaling of the external comparison, admissibility of the local coordinates and first coefficients at 2 and 3, and the charge allowed at a ramified prime.
-4. Page 8 reduces the problem to finitely many integer polynomials. The programs verify that calculation and the numerical inequalities. The reduction itself needs mathematical review.
+- Lemma 4.1 proves local bounds for every jet, using the different as in Mok and Zheng, Lemma 6. The derivation lives on the localisation of the global integer ring. It is not extended by continuity.
+- Theorem 3 is the translation of the Lean input on the band [1,3). Proposition 4.2 fills the matrix with two complete fibres, allowing an additive term of 0.5343.
+- Proposition 5.1 supplies both lower and upper bounds on the weights. Section 6 uses the product formula to check strict stability before applying the comparison.
+- Proposition 2.2 has constant 2.002. Corollary 2.3 and equation (3) give the new cutoffs. The two searches use deliberately different eliminated variables and handle tied coefficients differently.
 
 ## Reproduction
 
-Use Python 3.10 or later without the -O flag. The first two checks need only a Python interpreter and a C++17 compiler. Keep C++ assertions enabled. In PowerShell, use `.\lines.exe` for the executable.
+Run the following commands in this directory. Use a LaTeX installation with the packages listed in the source. Python 3.10 or newer and a C++17 compiler are sufficient for the primary numerical checks. Keep assertions enabled.
 
-```sh
-python bounds.py
-g++ -std=c++17 -O3 lines.cpp -o lines
-./lines
-```
+    pdflatex -halt-on-error -jobname=QuadraticFermat fermat.tex
+    pdflatex -halt-on-error -jobname=QuadraticFermat fermat.tex
+    python bounds.py
+    g++ -std=c++17 -O3 -fopenmp lines.cpp -o lines
+    ./lines
 
-* `bounds.log` records a sample run. The comparisons use outward rational bounds. The decimals in the log are rounded for display.
-* `checks.txt` records 41,712 modular tests on primitive lines with nonzero coefficients of absolute value at most 16. No case remains open in that list. The largest witness prime found is 223.
-* For a separate exact factorization with a different choice of eliminated coordinate, run the following in a suitable Python environment.
+The helper `python layout.py` runs both LaTeX passes in a temporary directory. On Windows the executable is lines.exe. OpenMP is optional. Omit -fopenmp for serial execution. The sieve uses only integer operations. It returns a nonzero exit status on an unresolved case. Expected output includes 943784 tests, no unresolved cases and maximum witness 311. For each prime the loop omits one redundant pattern with a=c and b=-c, which has an equivalent line after swapping x and y.
 
-```sh
-python -m pip install python-flint==0.9.0
-python audit.py
-python factor.py
-```
+For the separate lower sums with Arb interval arithmetic and independent integer factorisations install python-flint 0.9.0 in a suitable environment and run
 
-The separate check in `audit.py` verifies all six target directions over the Eisenstein integers, computes the archimedean constant with Arb balls, and lower-bounds each local integral using 262,144 cells. This calculation does not use the analytic breakpoints in `bounds.py`. See `audit.log`.
+    python audit.py
+    python factor.py
 
-The output in `factor.log` counts 41,728 inputs. This enumeration retains one redundant sign pattern for each of the 16 primes. Every integer polynomial is reconstructed from the returned factorization. The only irreducible quadratic factor found is T² + T + 1.
+The latter uses six processes. It checks 943808 polynomials, including the extra pattern at each of 24 primes. Every irreducible quadratic factor is T^2+T+1. The printed decimal digits in bounds.log are illustrative. Its comparisons use rational bounds.
 
-## Building the manuscript
+## External theorem
 
-Run `pdflatex fermat.tex` twice for a plain copy. For the supplied running heads use a fresh build directory containing the source and layout.py. The latter requires the Python packages reportlab and pypdf.
+See the [Lean theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean) and its [definitions](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean).
+The [MIT verification report](https://math.mit.edu/~drew/beal/) describes the scope of the Lean checks.
 
-```sh
-pdflatex -jobname=typeset "\def\barepages{1}\input{fermat.tex}"
-pdflatex -jobname=typeset "\def\barepages{1}\input{fermat.tex}"
-python layout.py
-```
+The optional command below reads six public source files and the MIT module replay report over the network. It checks SHA-256 digests after LF line normalisation and tests the list in modules.txt against the report. The list was obtained by following explicit OAI imports in the local source tree from OAI.NumberTheory.Beal.SpectralBound.Inequality.
+
+    python check_input.py
+
+The script does not invoke Lean or recheck a kernel proof. The MIT report concerns the earlier Lean project. It does not certify the translation in this paper, the new argument or the finite sieve.
+
+## Review priorities
+
+Check the normalisations of Flag.psi, Flag.fee, Input.j and Input.Bound against the Lean definitions. Check that the twelve rows supply all slots after the simultaneous rescaling, including when the Galois orbit is smaller than a fibre. In the local calculation pay particular attention to the jet quantifier at 2 and 3. Finally check that the cutoff table and the removal of known factors agree with the enumeration.
