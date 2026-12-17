@@ -1,6 +1,8 @@
 """Outward rational bounds for all the real constants in the note (Python 3)."""
 from fractions import Fraction as Q
 from functools import lru_cache
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
 
 # A lower bound for log(x) on [1,2], with a positive-term tail bound.
 def series(x):
@@ -37,12 +39,16 @@ n=200
 gamma_lo = sum(Q(1,j) for j in range(1,n+1))-loghi(n)-Q(1,2*n)
 q=Q(1,3)
 ell=1-q
-Dhi = 2*U2-2*(1+q)*loglo(1+q)+2*q*loghi(2*q)
-Khalf = (-gamma_lo-loglo(2*pi_lo)
-         +(-q*loglo(q)-ell*loglo(ell)+Dhi/2+2*U2*(Q(1,2)-q))/ell)/2
-print("K_+(3)/2 upper",float(Khalf))
-assert Khalf < Q("-.426")
-
+# Band [1,3) and a balanced twelve-row matrix.
+fee_hi = (5*loghi(3)/2-L2-gamma_lo-loglo(2*pi_lo)+loghi(6)/2)
+print("upper bound on spectral constant",float(fee_hi))
+assert fee_hi < Q(".5343")
+assert loghi(3)/4+2*U2/3 + U2/2+loghi(3)/4 < Q("1.36")
+assert Q(31*947,15000) < Q("2.002")
+slope = Q(".15")-Q(".07")/17-Q(".56")/6
+slack = 31*slope-Q(".15")*U2-Q(".56")*Q("1.36")-ell
+assert slack > Q(".09")
+print("stability margin at ph=31 exceeds",float(slack))
 g=[Q(".1647"),Q(".0651")]
 # (threshold m, offset in c for both flags, c-d, two weights, allowed loss)
 table=[
@@ -57,6 +63,7 @@ for m,offset,loss,ws,allowance in table:
         c = Q(m)/2+offset[j]
         d = c-loss
         w = Q(ws[j])
+        assert Q(16-2*j,100)*m<=w<=Q(".56")*c
         u=d/w
         v=max(1,min(3,(2*c-d)/w))
         u,v=Q(u),Q(v)
@@ -68,11 +75,16 @@ for m,offset,loss,ws,allowance in table:
               f"approx gain {float(lower):.8f}  approx deficit {float(deficit):.8f}  limit {allowance}")
         assert deficit + Q(".0015") < Q(allowance)
 
-C=Q(2,3)*U2+loghi(3)/4-Q(".426")+sum(g)*U2+Q(".52")*loghi(3)
+C=Q(2,3)*U2+loghi(3)/4+Q(".5343")+sum(g)*U2+Q(".52")*loghi(3)
 lam=sum(g)-Q(1,6)
 print("additive constant upper",float(C),"lambda",lam)
-assert C<Q("1.042") and lam==Q(947,15000)
+assert C<Q("2.002") and lam==Q(947,15000)
 assert 17*lam-1-g[1]==Q(49,6000)>0
-assert loglo(Q(17,2))>2*Q("1.042")
-assert (83*lam-1-g[1])*L2/2>Q("1.042")+U2/2
-print("Passed: max primitive coefficient <= 16 and p < 83.")
+assert (127*lam-1-g[1])*L2/2>Q("2.002")+U2/2
+for p,M in [(17,110),(19,65),(23,32),(29,16),(41,8),(61,4),(83,2)]:
+    k=lam*p-g[1]
+    # log(L/2) < (2*C+(log 3)/2)/k - (log 3)/2
+    rhs=(2*Q("2.002")+loghi(3)/2)/k-loglo(3)/2
+    assert rhs<loglo(Q(M+1,2))
+    print("p >=",p,": L <=",M)
+print("All rational comparisons passed.")

@@ -1,17 +1,25 @@
-p=17 lines=2607 unresolved=0
-p=19 lines=2607 unresolved=0
-p=23 lines=2607 unresolved=0
-p=29 lines=2607 unresolved=0
-p=31 lines=2607 unresolved=0
-p=37 lines=2607 unresolved=0
-p=41 lines=2607 unresolved=0
-p=43 lines=2607 unresolved=0
-p=47 lines=2607 unresolved=0
-p=53 lines=2607 unresolved=0
-p=59 lines=2607 unresolved=0
-p=61 lines=2607 unresolved=0
-p=67 lines=2607 unresolved=0
-p=71 lines=2607 unresolved=0
-p=73 lines=2607 unresolved=0
-p=79 lines=2607 unresolved=0
-total=41712 unresolved=0 max witness=223
+p=17 M=110 lines=754983 unresolved=0 max=281
+p=19 M=65 lines=159047 unresolved=0 max=311
+p=23 M=32 lines=19655 unresolved=0 max=173
+p=29 M=16 lines=2607 unresolved=0 max=151
+p=31 M=16 lines=2607 unresolved=0 max=157
+p=37 M=16 lines=2607 unresolved=0 max=179
+p=41 M=8 lines=379 unresolved=0 max=131
+p=43 M=8 lines=379 unresolved=0 max=103
+p=47 M=8 lines=379 unresolved=0 max=131
+p=53 M=8 lines=379 unresolved=0 max=73
+p=59 M=8 lines=379 unresolved=0 max=103
+p=61 M=4 lines=59 unresolved=0 max=97
+p=67 M=4 lines=59 unresolved=0 max=53
+p=71 M=4 lines=59 unresolved=0 max=41
+p=73 M=4 lines=59 unresolved=0 max=53
+p=79 M=4 lines=59 unresolved=0 max=41
+p=83 M=2 lines=11 unresolved=0 max=29
+p=89 M=2 lines=11 unresolved=0 max=11
+p=97 M=2 lines=11 unresolved=0 max=41
+p=101 M=2 lines=11 unresolved=0 max=37
+p=103 M=2 lines=11 unresolved=0 max=19
+p=107 M=2 lines=11 unresolved=0 max=23
+p=109 M=2 lines=11 unresolved=0 max=31
+p=113 M=2 lines=11 unresolved=0 max=11
+total=943784 unresolved=0 max witness=311

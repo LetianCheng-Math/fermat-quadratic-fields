@@ -1,17 +1,25 @@
-p=17 lines=2608 quadratics=1
-p=19 lines=2608 quadratics=1
-p=23 lines=2608 quadratics=1
-p=29 lines=2608 quadratics=1
-p=31 lines=2608 quadratics=1
-p=37 lines=2608 quadratics=1
-p=41 lines=2608 quadratics=1
-p=43 lines=2608 quadratics=1
-p=47 lines=2608 quadratics=1
-p=53 lines=2608 quadratics=1
-p=59 lines=2608 quadratics=1
-p=61 lines=2608 quadratics=1
-p=67 lines=2608 quadratics=1
-p=71 lines=2608 quadratics=1
-p=73 lines=2608 quadratics=1
-p=79 lines=2608 quadratics=1
-count=41728 all irreducible quadratics are T^2+T+1
+p=17 M=110 polynomials=754984 quadratic factors=1
+p=19 M=65 polynomials=159048 quadratic factors=1
+p=23 M=32 polynomials=19656 quadratic factors=1
+p=29 M=16 polynomials=2608 quadratic factors=1
+p=31 M=16 polynomials=2608 quadratic factors=1
+p=37 M=16 polynomials=2608 quadratic factors=1
+p=41 M=8 polynomials=380 quadratic factors=1
+p=43 M=8 polynomials=380 quadratic factors=1
+p=47 M=8 polynomials=380 quadratic factors=1
+p=53 M=8 polynomials=380 quadratic factors=1
+p=59 M=8 polynomials=380 quadratic factors=1
+p=61 M=4 polynomials=60 quadratic factors=1
+p=67 M=4 polynomials=60 quadratic factors=1
+p=71 M=4 polynomials=60 quadratic factors=1
+p=73 M=4 polynomials=60 quadratic factors=1
+p=79 M=4 polynomials=60 quadratic factors=1
+p=83 M=2 polynomials=12 quadratic factors=1
+p=89 M=2 polynomials=12 quadratic factors=1
+p=97 M=2 polynomials=12 quadratic factors=1
+p=101 M=2 polynomials=12 quadratic factors=1
+p=103 M=2 polynomials=12 quadratic factors=1
+p=107 M=2 polynomials=12 quadratic factors=1
+p=109 M=2 polynomials=12 quadratic factors=1
+p=113 M=2 polynomials=12 quadratic factors=1
+943808 polynomials checked. The only irreducible quadratic is T^2+T+1.

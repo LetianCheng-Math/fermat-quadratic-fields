@@ -7,7 +7,7 @@
 #include <vector>
 using namespace std;
 using Poly = vector<int>; // low coefficient first
-int s;
+thread_local int s;
 bool prime(int n) {
     if(n<2) return false;
     for(int i=2;i*i<=n;++i) if(n%i==0) return false;
@@ -35,7 +35,7 @@ Poly product(const Poly& a,const Poly& b,const Poly& f){
     Poly h(a.size()+b.size()-1);
     for(int i=0;i<(int)a.size();++i)
         for(int j=0;j<(int)b.size();++j) h[i+j]+=a[i]*b[j];
-    for(int&u:h)u%=s;  // before reduction each entry is <= 79 * 2000^2
+    for(int&u:h)u%=s;  // before reduction each entry is <= 113 * 2000^2
     trim(h);
     return rempoly(h,f);
 }
@@ -81,23 +81,32 @@ bool excludes(int p,int a,int b,int c){
     }
     return f.size()==1;
 }
+
+int bound(int p){
+    return p==17?110:p==19?65:p==23?32:p<41?16:p<61?8:p<83?4:2;
+}
 int main(){
     int total=0,fail=0,largest=0;
-    for(int p=17;p<83;++p) if(prime(p)){
-        int left=0, count=0;
-        for(int c=1;c<=16;++c) for(int B=1;B<=c;++B)for(int A=1;A<=B;++A){
-            if(gcd(gcd(A,B),c)>1)continue;
-            for(int a:{-A,A})for(int b:{-B,B}) {
-                if(a==c && b!=a)continue; // swap first two variables
+    for(int p=17;p<127;++p) if(prime(p)){
+        int left=0, count=0, big=0;
+        int M=bound(p);
+        #pragma omp parallel for schedule(dynamic) reduction(+:left,count) reduction(max:big)
+        for(int c=1;c<=M;++c) for(int B=1;B<=c;++B)for(int A=1;A<=B;++A){
+            if(gcd(gcd(A,B),c)>1) continue;
+            for(int a:{-A,A})for(int b:{-B,B}){
+                if(a==c && b!=a)continue;
                 ++count;
                 for(s=2;s<=2000;++s) if(prime(s)&&excludes(p,a,b,c))break;
-                if(s>2000){cout<<"pending "<<p<<" "<<a<<" "<<b<<" "<<c<<"\n";++left;}
-                else largest=max(largest,s);
+                if(s>2000){
+                    #pragma omp critical
+                    cout<<"pending "<<p<<" "<<a<<" "<<b<<" "<<c<<endl;
+                    ++left;
+                } else big=max(big,s);
             }
         }
-        cout<<"p="<<p<<" lines="<<count<<" unresolved="<<left<<endl;
-        total+=count;fail+=left;
+        cout<<"p="<<p<<" M="<<M<<" lines="<<count<<" unresolved="<<left<<" max="<<big<<endl;
+        total+=count;fail+=left;largest=max(largest,big);
     }
-    cout<<"total="<<total<<" unresolved="<<fail<<" max witness="<<largest<<"\n";
-    return (fail || total!=41712 || largest!=223) ? 1 : 0;
+    cout<<"total="<<total<<" unresolved="<<fail<<" max witness="<<largest<<endl;
+    return fail ? 1 : 0;
 }

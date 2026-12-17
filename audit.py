@@ -70,19 +70,17 @@ for prime,e,weights in [(5,1,(470,357)), (5,2,(230,175)), (2,2,(209,121)),
         assert margin > R(15)/10000
         print(f"prime={prime} e={e} j={j} certified margin above 0.0015, lower estimate {float(margin):.9f}")
 # The first row also covers the weaker unramified dyadic choice.
-def F(x):
-    return x*x.log()
-q = R(1)/3
-K= -R.const_euler()-(2*R.pi()).log()+(
-    -F(q)-F(1-q)+(F(R(2))-2*F(1+q)+F(2*q))/2+2*l2*(R(1)/2-q))/(1-q)
-assert K/2 < -R(426)/1000
-B=l3/4+2*l2/3-R(426)/1000+sum(rates)*l2+13*l3/25
-assert B<R(1042)/1000
-def coeff(p):
-    return (sum(rates)-R(1)/6)*p-rates[1]-1
-assert coeff(17)>0
-assert 2*(2*R(1042)/1000).exp()<17
-assert (coeff(83)-1)*l2/2>R(1042)/1000
-print("K_+(3)/2 =",K/2)
-print("Additive bound after rounding K_+(3)/2 up to -0.426 =",B)
-print("Verified L <= 16 and p < 83.")
+# A separate Arb evaluation of the band, matrix, stability and cutoff.
+H=R(3).log()+3*l3/2-l2-R.const_euler()-(2*R.pi()).log()+R(6).log()/2
+B=l3/4+2*l2/3+H+sum(rates)*l2+13*l3/25
+assert B<R(2002)/1000
+lam=sum(rates)-R(1)/6
+assert 17*lam-rates[1]>1
+assert (127*lam-rates[1]-1)*l2/2>R(2002)/1000+l2/2
+assert (R(15)/100-R(7)/1700-R(56)/600)*31-15*l2/100-R(56)*136/10000>R(2)/3
+print("Matrix and band constant =",H)
+print("Upper constant before rounding =",B)
+for p,M in [(17,110),(19,65),(23,32),(29,16),(41,8),(61,4),(83,2)]:
+    ub=2*((2*R(2002)/1000+l3/2)/(lam*p-rates[1])).exp()/R(3).sqrt()
+    assert ub<M+1
+    print("p >=",p,"L <",ub)

@@ -1,0 +1,9 @@
+d8a83e95f2784780115951f4e26343f0de305676
+Beal/Band.lean  758cd84cbb5ee0c9073175fd0282438e7e0c68815d6e28a70fe65c09229cf366
+Beal/Jets.lean  75af588feef213de2d06bacc78b1280598e0db8e388920cc1243d74e7fa46111
+Beal/Spectral.lean  a716197fa6e37d4c5ba097a38961a985402c332a27663148f52e34b0f9db741f
+Beal/SpectralBound/Inequality.lean  1b61249edb4c22b53671e18d9f3c4f6a41be45abd30b55984f9c20c57824eacc
+Transcendence/Arith/Place/Defs.lean  b65ad7b0d0d2e70a3ca3b509b42be906c24a6bdd585edf8fa6ae6543a3d88466
+Transcendence/Arith/Place/FixedEmbedding.lean  0a6ff0c734971c1fae56411aaeb6a90189350b9392f2a74c6cafa8f708857538
+774 modules listed as ok in https://math.mit.edu/~drew/beal/logs/replay-results.txt
+This checks source identity and reported module names, not the new proof.
