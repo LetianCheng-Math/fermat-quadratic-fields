@@ -8,3 +8,5 @@ OAI/NumberTheory/Beal/Spectral.lean
 OAI/NumberTheory/Beal/Jets/Valuation.lean
 OAI/NumberTheory/Beal/Jets/Algebra.lean
 OAI/NumberTheory/Beal/Jets/Cast.lean
+OAI/NumberTheory/Transcendence/Arith/Adelic/Defs.lean
+OAI/NumberTheory/Transcendence/Arith/Place/Product.lean

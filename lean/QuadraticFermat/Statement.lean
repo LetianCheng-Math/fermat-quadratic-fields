@@ -59,4 +59,33 @@ theorem main_reduction (old : ClassicalCases K)
     x^n + y^n = z^n ↔ Families n (x/z) (y/z) :=
   (classification_reduction old construction finite hn hx hy hz).trans listed_iff
 
+/-- This range needs neither the small exponents nor any finite search. -/
+theorem large_prime_factor {L : Type*} [Field L] [NumberField L]
+    [Algebra.IsQuadraticExtension ℚ L]
+    (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality)
+    {n p : ℕ} (hn : 0 < n) (hp : p.Prime) (big : 127 ≤ p) (hd : p ∣ n)
+    {x y z : L} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    x^n + y^n = z^n ↔ Families n (x/z) (y/z) := by
+  have h : AtExponent L p Sixth :=
+    prime_reduction (arithmetic_input sp) hp (by omega) (fun lt => (lt.not_ge big).elim)
+  have eq : (x/z)^n + (y/z)^n = 1 ↔ x^n + y^n = z^n := by
+    rw [div_pow,div_pow,← add_div,div_eq_iff (pow_ne_zero n hz),one_mul]
+  rw [← eq]
+  refine ⟨fun sol => listed_iff.mp (.inr ?_),families_solve⟩
+  have hk : n/p ≠ 0 := (Nat.div_pos (Nat.le_of_dvd hn hd) hp.pos).ne'
+  obtain ⟨hc,hs⟩ := descend_sixth hk
+    (lift_divisor (div_ne_zero hx hz) (div_ne_zero hy hz) sol hd h)
+  have hpc : p.Coprime 6 := hp.coprime_iff_not_dvd.mpr (fun h6 =>
+    (show 6 < p by omega).not_ge (Nat.le_of_dvd (by decide) h6))
+  exact ⟨by simpa [Nat.div_mul_cancel hd] using hc.mul_left hpc,hs⟩
+
+/-- Projective classification with the lattice and height estimates discharged. -/
+theorem global_reduction {L : Type*} [Field L] [NumberField L]
+    [Algebra.IsQuadraticExtension ℚ L] (old : ClassicalCases L)
+    (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality)
+    (finite : FiniteChecks)
+    {n : ℕ} (hn : 4 ≤ n) {x y z : L} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    x^n + y^n = z^n ↔ Families n (x/z) (y/z) :=
+  main_reduction old (arithmetic_input sp) finite hn hx hy hz
+
 end QuadraticFermat

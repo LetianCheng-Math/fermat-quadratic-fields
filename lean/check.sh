@@ -19,7 +19,7 @@ check() {
   while read -r f; do
     check "${f%.lean}"
   done < upstream.txt
-  for f in Index Descent Classification Constants Gain Weights Upper Cutoffs Height Line Sieve Prime Units QuadraticJet Residue Frobenius Active Flags Inactive Coordinates LocalInput ZeroFlags Site SpectralFlags Normalize Signed Assembly Reduction Statement Cover; do
+  for f in Index Descent Classification Constants Gain Weights Upper Cutoffs Height Line Sieve Prime Units QuadraticJet Residue Frobenius Active Flags Inactive Coordinates LocalInput ZeroFlags Site SpectralFlags Normalize Signed Assembly Cover Inputs Primitive IdealHeight Frame Mark BandIntegral Translate Metric Twelve Rows Limits Product Directions Discriminant Archimedean Projective Balance Envelope Places Realization Weak IntegralRows Orbit Phases Slots Extension Rational Reduction Statement; do
     check "QuadraticFermat/$f"
   done
   check QuadraticFermat

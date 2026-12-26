@@ -13,9 +13,9 @@ The new argument treats prime exponents $p\ge 17$. The small exponents use the c
 
 ## Lean companion
 
-The [Lean project](lean/README.md) accompanies the paper. It proves that the listed families solve the equation and gives a [conditional reduction](lean/QuadraticFermat/Statement.lean) for the converse. The [local construction](lean/QuadraticFermat/Normalize.lean) covers every finite place of a quadratic field, including the ramified cases over 2 and 3. The [comparison](lean/QuadraticFermat/Assembly.lean) uses the resulting jet bounds, the spectral flag conditions and the signed stability estimate.
+The [Lean project](lean/README.md) proves the full [arithmetic reduction](lean/QuadraticFermat/Reduction.lean) from the general spectral inequality. It constructs the fractional ideal lattice, the global and local heights, and the twelve integral rows with their Galois slots. The [rational case](lean/QuadraticFermat/Rational.lean) follows from the same height comparison over the third cyclotomic field.
 
-Three inputs remain explicit in the [audit](lean/logs/axioms.log). They concern the classical small exponents, the global arithmetic and spectral construction, and the finite certificate proof. A [separate executable](lean/Replay.lean) checked all 943,784 rows of the finite search. Its [output](lean/logs/replay.log) records a computation outside the kernel.
+The [classification](lean/QuadraticFermat/Statement.lean) remains conditional. For exponents divisible by a prime at least 127, `large_prime_factor` uses only the [external spectral inequality](lean/UPSTREAM.md). For all exponents at least 4, `global_reduction` also uses the seven classical cases and a finite certificate statement. The [audit](lean/logs/axioms.log) prints the exact types. A [separate executable](lean/Replay.lean) checked [943,784 records](lean/logs/replay.log) outside the kernel.
 
 ## What changed
 

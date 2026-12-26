@@ -36,7 +36,7 @@ def FitsAt {p : ℕ} (t : Fibre K p) (s : t.site.Choice) (w : ℝ)
   ∀ u : PadicAlgCl t.p, u ≠ 0 →
     (t.site.flag s w hw).FitsLocal ![u*(1-t.U),u*(t.w-t.w^2*t.U)]
 
-/-- This structure isolates the remaining global constructions. Neither the
+/-- Data constructed by Arithmetic.Realization.data. Neither the
 jet bounds, the sum of local losses, nor the stability margin is an input. -/
 structure GlobalData (K : Type*) [Field K] [Algebra ℚ K]
     [Algebra.IsQuadraticExtension ℚ K] (p : ℕ) (h D : ℝ) where

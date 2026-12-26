@@ -1,3 +1,175 @@
+QuadraticFermat.global_reduction.{u_2} {L : Type u_2} [Field L] [NumberField L] [Algebra.IsQuadraticExtension ℚ L]
+  (old : ClassicalCases L) (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality) (finite : FiniteChecks) {n : ℕ}
+  (hn : 4 ≤ n) {x y z : L} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) : x ^ n + y ^ n = z ^ n ↔ Families n (x / z) (y / z)
+QuadraticFermat.arithmetic_input.{u_2} {L : Type u_2} [Field L] [NumberField L] [Algebra.IsQuadraticExtension ℚ L]
+  (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality) : ArithmeticInput L
+QuadraticFermat.large_prime_factor.{u_2} {L : Type u_2} [Field L] [NumberField L] [Algebra.IsQuadraticExtension ℚ L]
+  (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality) {n p : ℕ} (hn : 0 < n) (hp : Nat.Prime p) (big : 127 ≤ p)
+  (hd : p ∣ n) {x y z : L} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) : x ^ n + y ^ n = z ^ n ↔ Families n (x / z) (y / z)
+QuadraticFermat.Arithmetic.global_data.{u_1} {K : Type u_1} [Field K] [NumberField K] [Algebra.IsQuadraticExtension ℚ K]
+  (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality) {p : ℕ} (ho : Odd p) (h17 : 17 ≤ p) {x y : K} (hx : x ≠ 0)
+  (hy : y ≠ 0) (eq : x ^ p + y ^ p = 1) :
+  Nonempty (GlobalData K p (Arithmetic.ht (Arithmetic.embeddings K) x y) (Arithmetic.D K))
+QuadraticFermat.Arithmetic.rational_fermat (sp : OAI.NumberTheory.Beal.Spectral.SpectralInequality) {p : ℕ} (ho : Odd p)
+  (h17 : 17 ≤ p) : FermatLastTheoremWith ℚ p
+def OAI.NumberTheory.Beal.Spectral.SpectralInequality : Prop :=
+∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] [IsGalois ℚ K] [NumberField.IsTotallyComplex K]
+  (s : OAI.NumberTheory.Beal.Spectral.Input K), s.Bound
+structure QuadraticFermat.Arithmetic.Realization.{u_1} {K : Type u_1} [Field K] [NumberField K] {p : ℕ} {x y : K}
+  (E : Type) [Field E] [NumberField E] (t : Arithmetic.Triple p x y) : Type u_1
+number of parameters: 10
+fields:
+  QuadraticFermat.Arithmetic.Realization.q : Arithmetic.CoverPoint E t
+  QuadraticFermat.Arithmetic.Realization.n : ℕ
+  QuadraticFermat.Arithmetic.Realization.hn : 0 < self.n
+  QuadraticFermat.Arithmetic.Realization.f : Fin self.n → Local.Fibre K p
+  QuadraticFermat.Arithmetic.Realization.seq : Local.Sequence E self.f
+  QuadraticFermat.Arithmetic.Realization.same : self.q.compatible self.seq
+  QuadraticFermat.Arithmetic.Realization.matchVal : ∀ (i : Fin self.n),
+      (self.seq.places i).abv (self.q.r ^ 2) = ‖(self.f i).σ (self.f i).z‖
+  QuadraticFermat.Arithmetic.Realization.off : ∀ v ∉ Set.range ⇑self.seq.places, v.abv (self.q.r ^ 2) = 1
+constructor:
+  QuadraticFermat.Arithmetic.Realization.mk.{u_1} {K : Type u_1} [Field K] [NumberField K] {p : ℕ} {x y : K} {E : Type}
+    [Field E] [NumberField E] {t : Arithmetic.Triple p x y} (q : Arithmetic.CoverPoint E t) (n : ℕ) (hn : 0 < n)
+    (f : Fin n → Local.Fibre K p) (seq : Local.Sequence E f) (same : q.compatible seq)
+    (matchVal : ∀ (i : Fin n), (seq.places i).abv (q.r ^ 2) = ‖(f i).σ (f i).z‖)
+    (off : ∀ v ∉ Set.range ⇑seq.places, v.abv (q.r ^ 2) = 1) : Arithmetic.Realization E t
+structure QuadraticFermat.Arithmetic.Approximation.{u_1} {K : Type u_1} [Field K] [NumberField K] {p : ℕ} {x y : K}
+  (E : Type) [Field E] [NumberField E] (t : Arithmetic.Triple p x y) : Type u_1
+number of parameters: 10
+fields:
+  QuadraticFermat.Arithmetic.Approximation.q : Arithmetic.CoverPoint E t
+  QuadraticFermat.Arithmetic.Approximation.rows : ℕ → Local.Rows E
+  QuadraticFermat.Arithmetic.Approximation.same : ∀ (k : ℕ),
+      ∃ d, d ≠ 0 ∧ ∀ (i : Fin 2), ↑((self.rows k).A 0 i) = d * self.q.row i
+  QuadraticFermat.Arithmetic.Approximation.b : ℕ → ℂ
+  QuadraticFermat.Arithmetic.Approximation.nz : ∀ (k : ℕ), self.b k ≠ 0
+  QuadraticFermat.Arithmetic.Approximation.small : Filter.Tendsto self.b Filter.atTop (nhds 0)
+  QuadraticFermat.Arithmetic.Approximation.Y : (E →+* ℂ) → Fin 12 → Fin 2 → ℂ
+  QuadraticFermat.Arithmetic.Approximation.complete : (σ : E →+* ℂ) → Local.Completion (self.Y σ)
+  QuadraticFermat.Arithmetic.Approximation.approx : ∀ (σ : E →+* ℂ) (j : Fin 12) (i : Fin 2),
+      Filter.Tendsto (fun k => self.b k * σ ↑((self.rows k).A j i)) Filter.atTop (nhds (self.Y σ j i))
+constructor:
+  QuadraticFermat.Arithmetic.Approximation.mk.{u_1} {K : Type u_1} [Field K] [NumberField K] {p : ℕ} {x y : K}
+    {E : Type} [Field E] [NumberField E] {t : Arithmetic.Triple p x y} (q : Arithmetic.CoverPoint E t)
+    (rows : ℕ → Local.Rows E) (same : ∀ (k : ℕ), ∃ d, d ≠ 0 ∧ ∀ (i : Fin 2), ↑((rows k).A 0 i) = d * q.row i)
+    (b : ℕ → ℂ) (nz : ∀ (k : ℕ), b k ≠ 0) (small : Filter.Tendsto b Filter.atTop (nhds 0))
+    (Y : (E →+* ℂ) → Fin 12 → Fin 2 → ℂ) (complete : (σ : E →+* ℂ) → Local.Completion (Y σ))
+    (approx :
+      ∀ (σ : E →+* ℂ) (j : Fin 12) (i : Fin 2),
+        Filter.Tendsto (fun k => b k * σ ↑((rows k).A j i)) Filter.atTop (nhds (Y σ j i))) :
+    Arithmetic.Approximation E t
+structure QuadraticFermat.Local.Sequence.{u_1} {K : Type u_1} [Field K] {n p : ℕ} (E : Type) [Field E] [NumberField E]
+  (f : Fin n → Local.Fibre K p) : Type
+number of parameters: 8
+fields:
+  QuadraticFermat.Local.Sequence.places : Fin n ↪ OAI.NumberTheory.Transcendence.Arith.FinPlace E
+  QuadraticFermat.Local.Sequence.mass : ∀ (i : Fin n), (self.places i).place.weight * Real.log ↑(f i).p = (f i).μ
+  QuadraticFermat.Local.Sequence.rows : ℕ → Local.Rows E
+  QuadraticFermat.Local.Sequence.matchRow : ∀ (k : ℕ) (i : Fin n),
+      Local.Matches (f i) (self.places i) ((self.rows k).A 0)
+  QuadraticFermat.Local.Sequence.outside : ∀ (k : ℕ),
+      ∀ v ∉ Set.range ⇑self.places, ∃ F, F.Null ∧ F.Fits v fun i => ↑((self.rows k).A 0 i)
+  QuadraticFermat.Local.Sequence.b : ℕ → ℂ
+  QuadraticFermat.Local.Sequence.nz : ∀ (k : ℕ), self.b k ≠ 0
+  QuadraticFermat.Local.Sequence.small : Filter.Tendsto self.b Filter.atTop (nhds 0)
+  QuadraticFermat.Local.Sequence.Y : (E →+* ℂ) → Fin 12 → Fin 2 → ℂ
+  QuadraticFermat.Local.Sequence.complete : (σ : E →+* ℂ) → Local.Completion (self.Y σ)
+  QuadraticFermat.Local.Sequence.approx : ∀ (σ : E →+* ℂ) (j : Fin 12) (i : Fin 2),
+      Filter.Tendsto (fun k => self.b k * σ ↑((self.rows k).A j i)) Filter.atTop (nhds (self.Y σ j i))
+constructor:
+  QuadraticFermat.Local.Sequence.mk.{u_1} {K : Type u_1} [Field K] {n p : ℕ} {E : Type} [Field E] [NumberField E]
+    {f : Fin n → Local.Fibre K p} (places : Fin n ↪ OAI.NumberTheory.Transcendence.Arith.FinPlace E)
+    (mass : ∀ (i : Fin n), (places i).place.weight * Real.log ↑(f i).p = (f i).μ) (rows : ℕ → Local.Rows E)
+    (matchRow : ∀ (k : ℕ) (i : Fin n), Local.Matches (f i) (places i) ((rows k).A 0))
+    (outside : ∀ (k : ℕ), ∀ v ∉ Set.range ⇑places, ∃ F, F.Null ∧ F.Fits v fun i => ↑((rows k).A 0 i)) (b : ℕ → ℂ)
+    (nz : ∀ (k : ℕ), b k ≠ 0) (small : Filter.Tendsto b Filter.atTop (nhds 0)) (Y : (E →+* ℂ) → Fin 12 → Fin 2 → ℂ)
+    (complete : (σ : E →+* ℂ) → Local.Completion (Y σ))
+    (approx :
+      ∀ (σ : E →+* ℂ) (j : Fin 12) (i : Fin 2),
+        Filter.Tendsto (fun k => b k * σ ↑((rows k).A j i)) Filter.atTop (nhds (Y σ j i))) :
+    Local.Sequence E f
+structure QuadraticFermat.Local.Rows (E : Type) [Field E] [NumberField E] : Type
+number of parameters: 3
+fields:
+  QuadraticFermat.Local.Rows.A : Fin 12 → Fin 2 → NumberField.RingOfIntegers E
+  QuadraticFermat.Local.Rows.nonzero : self.A 0 ≠ 0
+  QuadraticFermat.Local.Rows.orbit : ∀ (τ : Gal(E/ℚ)), ∃ j, ∀ (i : Fin 2), ↑(self.A j i) = τ ↑(self.A 0 i)
+constructor:
+  QuadraticFermat.Local.Rows.mk {E : Type} [Field E] [NumberField E] (A : Fin 12 → Fin 2 → NumberField.RingOfIntegers E)
+    (nonzero : A 0 ≠ 0) (orbit : ∀ (τ : Gal(E/ℚ)), ∃ j, ∀ (i : Fin 2), ↑(A j i) = τ ↑(A 0 i)) : Local.Rows E
+structure QuadraticFermat.Local.Completion (Y : Fin 12 → Fin 2 → ℂ) : Type
+number of parameters: 1
+fields:
+  QuadraticFermat.Local.Completion.perm : Fin 6 ⊕ Fin 6 ≃ Fin 12
+  QuadraticFermat.Local.Completion.left : Local.Hexad
+  QuadraticFermat.Local.Completion.right : Local.Hexad
+  QuadraticFermat.Local.Completion.a : Fin 6 → ℂ
+  QuadraticFermat.Local.Completion.b : Fin 6 → ℂ
+  QuadraticFermat.Local.Completion.ha : ∀ (i : Fin 6), star (self.a i) * self.a i = 1
+  QuadraticFermat.Local.Completion.hb : ∀ (i : Fin 6), star (self.b i) * self.b i = 1
+  QuadraticFermat.Local.Completion.l : ∀ (i : Fin 6) (j : Fin 2),
+      Y (self.perm (Sum.inl i)) j = self.a i * self.left.row i j
+  QuadraticFermat.Local.Completion.r : ∀ (i : Fin 6) (j : Fin 2),
+      Y (self.perm (Sum.inr i)) j = self.b i * self.right.row i j
+constructor:
+  QuadraticFermat.Local.Completion.mk {Y : Fin 12 → Fin 2 → ℂ} (perm : Fin 6 ⊕ Fin 6 ≃ Fin 12)
+    (left right : Local.Hexad) (a b : Fin 6 → ℂ) (ha : ∀ (i : Fin 6), star (a i) * a i = 1)
+    (hb : ∀ (i : Fin 6), star (b i) * b i = 1)
+    (l : ∀ (i : Fin 6) (j : Fin 2), Y (perm (Sum.inl i)) j = a i * left.row i j)
+    (r : ∀ (i : Fin 6) (j : Fin 2), Y (perm (Sum.inr i)) j = b i * right.row i j) : Local.Completion Y
+'QuadraticFermat.global_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.arithmetic_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.primitive_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.coordinate_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.covolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.height_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.discr_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.conjugate_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Triple.two_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Realization.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Approximation.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.common_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.global_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.rational_fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.denominator_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.large_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.large_prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Triangle.six_factors' depends on axioms: [propext, Quot.sound]
+'QuadraticFermat.Arithmetic.Triangle.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Triangle.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.Triangle.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.integral_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.discriminant_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.three_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.ramified_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.height_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.lower_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.base_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.ideal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.fibre_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Arithmetic.CoverPoint.null_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.psi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.fee_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.gram_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.det_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.arch_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Family.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Family.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Family.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 QuadraticFermat.main_reduction.{u_1} {K : Type u_1} [Field K] [CharZero K] [Algebra ℚ K]
   [Algebra.IsQuadraticExtension ℚ K] (old : ClassicalCases K) (construction : ArithmeticInput K) (finite : FiniteChecks)
   {n : ℕ} (hn : 4 ≤ n) {x y z : K} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
