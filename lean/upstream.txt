@@ -1,0 +1,10 @@
+OAI/NumberTheory/Beal/Band.lean
+OAI/NumberTheory/Beal/Jets.lean
+OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+OAI/NumberTheory/Transcendence/Arith/Place/Padic.lean
+OAI/NumberTheory/Transcendence/Arith/Place/FixedEmbedding.lean
+OAI/NumberTheory/Beal/Spectral.lean
+OAI/NumberTheory/Beal/Jets/Valuation.lean
+OAI/NumberTheory/Beal/Jets/Algebra.lean
+OAI/NumberTheory/Beal/Jets/Cast.lean

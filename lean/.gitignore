@@ -1,0 +1,7 @@
+/.lake/
+/witnesses
+/witnesses.csv
+*.olean
+*.olean.*
+*.ilean
+*.ir

@@ -1,0 +1,4 @@
+uncaught exception: Rejected 17,-1,-1,1,2
+uncaught exception: Rejected 17,-1,-1,1,4
+uncaught exception: Wrong or missing record at 17,-1,-1,1
+All three corruptions rejected.

@@ -1,0 +1,210 @@
+QuadraticFermat.main_reduction.{u_1} {K : Type u_1} [Field K] [CharZero K] [Algebra ℚ K]
+  [Algebra.IsQuadraticExtension ℚ K] (old : ClassicalCases K) (construction : ArithmeticInput K) (finite : FiniteChecks)
+  {n : ℕ} (hn : 4 ≤ n) {x y z : K} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+  x ^ n + y ^ n = z ^ n ↔ Families n (x / z) (y / z)
+def QuadraticFermat.ArithmeticInput.{u_2} : (K : Type u_2) →
+  [inst : Field K] → [inst_1 : Algebra ℚ K] → [Algebra.IsQuadraticExtension ℚ K] → Prop :=
+fun K [Field K] [Algebra ℚ K] [Algebra.IsQuadraticExtension ℚ K] =>
+  ∀ (p : ℕ),
+    Nat.Prime p →
+      17 ≤ p →
+        ∀ (x y : K),
+          x ≠ 0 →
+            y ≠ 0 →
+              x ^ p + y ^ p = 1 →
+                ¬(IntegralUnit x ∧ IntegralUnit y) →
+                  ∃ a b c h D,
+                    Ordered a b c ∧
+                      PermutedLine a b (↑c) x y (-1) ∧
+                        (∃ q, 2 ≤ q ∧ ↑q ≤ Real.exp (2 * h)) ∧
+                          Real.log 3 ≤ D ∧ Nonempty (LatticeData c h D) ∧ Nonempty (GlobalData K p h D)
+def QuadraticFermat.FiniteChecks : Prop :=
+∀ (p : ℕ), Nat.Prime p → 17 ≤ p → p < 127 → ∀ (a b : ℤ) (c : ℕ), Ordered a b c → c ≤ limit p → LineCheck p a b ↑c
+structure QuadraticFermat.ClassicalCases.{u_1} (K : Type u_1) [Field K] : Prop
+number of parameters: 2
+fields:
+  QuadraticFermat.ClassicalCases.four : AtExponent K 4 Quartic
+  QuadraticFermat.ClassicalCases.six : AtExponent K 6 fun x x_1 => False
+  QuadraticFermat.ClassicalCases.nine : AtExponent K 9 fun x x_1 => False
+  QuadraticFermat.ClassicalCases.primes : ∀ p ∈ [5, 7, 11, 13], AtExponent K p Sixth
+constructor:
+  QuadraticFermat.ClassicalCases.mk.{u_1} {K : Type u_1} [Field K] (four : AtExponent K 4 Quartic)
+    (six : AtExponent K 6 fun x x_1 => False) (nine : AtExponent K 9 fun x x_1 => False)
+    (primes : ∀ p ∈ [5, 7, 11, 13], AtExponent K p Sixth) : ClassicalCases K
+'QuadraticFermat.main_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.families_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.primes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.descend_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.descend_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.pow_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.unit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.rational_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.no_rational_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Cover.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Cover.gram_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.spectralFee_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.gain_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.gain_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.table_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.admissible_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Row.chooseWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.arch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Lift.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.matrix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.comparison_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.comparison_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.determinant_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.sieve_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.line_classifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.large_prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure QuadraticFermat.GlobalData.{u_2} (K : Type u_2) [Field K] [Algebra ℚ K] [Algebra.IsQuadraticExtension ℚ K]
+  (p : ℕ) (h D : ℝ) : Type u_2
+number of parameters: 7
+fields:
+  QuadraticFermat.GlobalData.size : ℕ
+  QuadraticFermat.GlobalData.fibre : Fin self.size → Local.Fibre K p
+  QuadraticFermat.GlobalData.star : ℝ
+  QuadraticFermat.GlobalData.lift : Lift p h self.star
+  QuadraticFermat.GlobalData.B : ↑p * h - Real.log 2 ≤ ∑ i, (self.fibre i).site.μ * (self.fibre i).site.B
+  QuadraticFermat.GlobalData.C : ↑p * h - h - Real.log 2 ≤ ∑ i, (self.fibre i).site.μ * (self.fibre i).site.C
+  QuadraticFermat.GlobalData.disc : ∑ i, (self.fibre i).site.μ * (self.fibre i).site.discCost ≤ D
+  QuadraticFermat.GlobalData.three : ∑ i, (self.fibre i).site.μ * (self.fibre i).site.threeCost ≤ Real.log 3
+  QuadraticFermat.GlobalData.product : ∀ (s : (i : Fin self.size) → (self.fibre i).site.Choice) (a : Fin 6),
+      ∃ l,
+        (∀ (i : Fin self.size), 0 ≤ l i) ∧
+          (∀ (i : Fin self.size), (s i).i = a → (self.fibre i).site.c ≤ l i) ∧
+            ∑ i, (self.fibre i).site.μ * l i ≤ self.star + charge (decide (3 ≤ ↑a))
+  QuadraticFermat.GlobalData.matrices : ∀ (s : (i : Fin self.size) → (self.fibre i).site.Choice) (w : Fin self.size → ℝ)
+      (hw : ∀ (i : Fin self.size), ((self.fibre i).site.row (s i)).validWeight (w i)),
+      (∀ (i : Fin self.size), FitsAt (self.fibre i) (s i) (w i) ⋯) →
+        Local.AllStable (fun i => (self.fibre i).site) s w hw →
+          Nonempty (MatrixEstimates (fun i => (self.fibre i).site.row (s i)) w self.star)
+constructor:
+  QuadraticFermat.GlobalData.mk.{u_2} {K : Type u_2} [Field K] [Algebra ℚ K] [Algebra.IsQuadraticExtension ℚ K] {p : ℕ}
+    {h D : ℝ} (size : ℕ) (fibre : Fin size → Local.Fibre K p) (star : ℝ) (lift : Lift p h star)
+    (B : ↑p * h - Real.log 2 ≤ ∑ i, (fibre i).site.μ * (fibre i).site.B)
+    (C : ↑p * h - h - Real.log 2 ≤ ∑ i, (fibre i).site.μ * (fibre i).site.C)
+    (disc : ∑ i, (fibre i).site.μ * (fibre i).site.discCost ≤ D)
+    (three : ∑ i, (fibre i).site.μ * (fibre i).site.threeCost ≤ Real.log 3)
+    (product :
+      ∀ (s : (i : Fin size) → (fibre i).site.Choice) (a : Fin 6),
+        ∃ l,
+          (∀ (i : Fin size), 0 ≤ l i) ∧
+            (∀ (i : Fin size), (s i).i = a → (fibre i).site.c ≤ l i) ∧
+              ∑ i, (fibre i).site.μ * l i ≤ star + charge (decide (3 ≤ ↑a)))
+    (matrices :
+      ∀ (s : (i : Fin size) → (fibre i).site.Choice) (w : Fin size → ℝ)
+        (hw : ∀ (i : Fin size), ((fibre i).site.row (s i)).validWeight (w i)),
+        (∀ (i : Fin size), FitsAt (fibre i) (s i) (w i) ⋯) →
+          Local.AllStable (fun i => (fibre i).site) s w hw →
+            Nonempty (MatrixEstimates (fun i => (fibre i).site.row (s i)) w star)) :
+    GlobalData K p h D
+structure QuadraticFermat.Local.Site.{u_2} (K : Type u_2) [Field K] : Type u_2
+number of parameters: 2
+fields:
+  QuadraticFermat.Local.Site.p : ℕ
+  QuadraticFermat.Local.Site.prime : Fact (Nat.Prime self.p)
+  QuadraticFermat.Local.Site.σ : K →+* PadicAlgCl self.p
+  QuadraticFermat.Local.Site.ram : Bool
+  QuadraticFermat.Local.Site.discrete : self.ram = false → Local.Discrete self.σ
+  QuadraticFermat.Local.Site.μ : ℝ
+  QuadraticFermat.Local.Site.mass : 0 ≤ self.μ
+  QuadraticFermat.Local.Site.w : PadicAlgCl self.p
+  QuadraticFermat.Local.Site.U : PadicAlgCl self.p
+  QuadraticFermat.Local.Site.r : PadicAlgCl self.p
+  QuadraticFermat.Local.Site.z : K
+  QuadraticFermat.Local.Site.j : Bool
+  QuadraticFermat.Local.Site.m : ℝ
+  QuadraticFermat.Local.Site.omega : self.w ^ 2 + self.w + 1 = 0
+  QuadraticFermat.Local.Site.square : self.r ^ 2 = self.σ self.z
+  QuadraticFermat.Local.Site.cube : self.U ^ 3 = (1 + self.r) / (1 - self.r)
+  QuadraticFermat.Local.Site.cases : Local.Shape self.σ self.ram self.r self.z self.j self.m
+constructor:
+  QuadraticFermat.Local.Site.mk.{u_2} {K : Type u_2} [Field K] (p : ℕ) [prime : Fact (Nat.Prime p)]
+    (σ : K →+* PadicAlgCl p) (ram : Bool) (discrete : ram = false → Local.Discrete σ) (μ : ℝ) (mass : 0 ≤ μ)
+    (w U r : PadicAlgCl p) (z : K) (j : Bool) (m : ℝ) (omega : w ^ 2 + w + 1 = 0) (square : r ^ 2 = σ z)
+    (cube : U ^ 3 = (1 + r) / (1 - r)) (cases : Local.Shape σ ram r z j m) : Local.Site K
+structure QuadraticFermat.Local.Fibre.{u_2} (K : Type u_2) [Field K] (n : ℕ) : Type u_2
+number of parameters: 3
+fields:
+  QuadraticFermat.Local.Fibre.p : ℕ
+  QuadraticFermat.Local.Fibre.prime : Fact (Nat.Prime self.p)
+  QuadraticFermat.Local.Fibre.σ : K →+* PadicAlgCl self.p
+  QuadraticFermat.Local.Fibre.ram : Bool
+  QuadraticFermat.Local.Fibre.realizes : ∃ (nf : NumberField K), Local.Realizes K self.p self.σ self.ram
+  QuadraticFermat.Local.Fibre.μ : ℝ
+  QuadraticFermat.Local.Fibre.mass : 0 ≤ self.μ
+  QuadraticFermat.Local.Fibre.x : K
+  QuadraticFermat.Local.Fibre.y : K
+  QuadraticFermat.Local.Fibre.hn : 17 ≤ n
+  QuadraticFermat.Local.Fibre.hx : self.x ≠ 0
+  QuadraticFermat.Local.Fibre.hy : self.y ≠ 0
+  QuadraticFermat.Local.Fibre.eq : self.x ^ n + self.y ^ n = 1
+  QuadraticFermat.Local.Fibre.w : PadicAlgCl self.p
+  QuadraticFermat.Local.Fibre.r : PadicAlgCl self.p
+  QuadraticFermat.Local.Fibre.U : PadicAlgCl self.p
+  QuadraticFermat.Local.Fibre.omega : self.w ^ 2 + self.w + 1 = 0
+  QuadraticFermat.Local.Fibre.square : self.r ^ 2 = self.σ (-(self.x / self.y) ^ n)
+  QuadraticFermat.Local.Fibre.cube : self.U ^ 3 = (1 + self.r) / (1 - self.r)
+constructor:
+  QuadraticFermat.Local.Fibre.mk.{u_2} {K : Type u_2} [Field K] {n : ℕ} (p : ℕ) [prime : Fact (Nat.Prime p)]
+    (σ : K →+* PadicAlgCl p) (ram : Bool) (realizes : ∃ (nf : NumberField K), Local.Realizes K p σ ram) (μ : ℝ)
+    (mass : 0 ≤ μ) (x y : K) (hn : 17 ≤ n) (hx : x ≠ 0) (hy : y ≠ 0) (eq : x ^ n + y ^ n = 1) (w r U : PadicAlgCl p)
+    (omega : w ^ 2 + w + 1 = 0) (square : r ^ 2 = σ (-(x / y) ^ n)) (cube : U ^ 3 = (1 + r) / (1 - r)) : Local.Fibre K n
+def QuadraticFermat.Local.Realizes.{u_2} : (K : Type u_2) →
+  [inst : Field K] → [NumberField K] → (p : ℕ) → [inst_2 : Fact (Nat.Prime p)] → (K →+* PadicAlgCl p) → Bool → Prop :=
+fun K [Field K] [NumberField K] p [Fact (Nat.Prime p)] σ ram =>
+  ∃ v, ↑v.resPrime = p ∧ (∀ (z : K), ‖σ z‖ = v.abv z) ∧ (ram = false ↔ v.e = 1)
+inductive QuadraticFermat.Local.Shape.{u_1} : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    {K : Type u_1} → [inst_1 : Field K] → (K →+* PadicAlgCl p) → Bool → PadicAlgCl p → K → Bool → ℝ → Prop
+number of parameters: 8
+constructors:
+QuadraticFermat.Local.Shape.active : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {K : Type u_1} [inst_1 : Field K]
+  {σ : K →+* PadicAlgCl p} {ram : Bool} {r : PadicAlgCl p} {z : K} (j : Bool) (m : ℝ),
+  threshold (Local.kind p ram) ≤ m → OAI.NumberTheory.Beal.VExact p (σ z) m → Local.Shape σ ram r z j m
+QuadraticFermat.Local.Shape.positive : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {K : Type u_1} [inst_1 : Field K]
+  {σ : K →+* PadicAlgCl p} {ram : Bool} {r : PadicAlgCl p} {z : K} (mA : ℝ),
+  threshold (Local.kind p ram) ≤ mA →
+    OAI.NumberTheory.Beal.VExact p (σ z) 0 →
+      OAI.NumberTheory.Beal.VExact p (1 - r ^ 2) mA → Local.Shape σ ram r z false 0
+QuadraticFermat.Local.Shape.units : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {K : Type u_1} [inst_1 : Field K]
+  {σ : K →+* PadicAlgCl p} {ram : Bool} {r : PadicAlgCl p} {z : K},
+  OAI.NumberTheory.Beal.VExact p (σ z) 0 → OAI.NumberTheory.Beal.VExact p (1 - r ^ 2) 0 → Local.Shape σ ram r z false 0
+'QuadraticFermat.Local.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.unit_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.root_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.residue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.unramified_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.odd_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.select_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.close_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.active_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.square_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.inactive_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.inactive_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.two_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.active_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.positive_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.units_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Site.exists_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Site.fits_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.fits_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.GlobalData.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.GlobalData.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.signed_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.two_unit_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.discrete_of_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.at_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.threshold_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticFermat.Local.Fibre.masses' depends on axioms: [propext, Classical.choice, Quot.sound]

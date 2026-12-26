@@ -2,14 +2,20 @@
 
 **Letian Cheng** · Research draft · 17 December 2026
 
-[Read the paper](QuadraticFermat.pdf) · [LaTeX source](fermat.tex) · [Earlier conditional draft](https://github.com/LetianCheng-Math/fermat-quadratic-fields/blob/6c7919c7986d0d8d4c492285e22a7430dc15586a/QuadraticFermat.pdf)
+[Read the paper](QuadraticFermat.pdf) · [LaTeX source](fermat.tex) · [Lean companion](lean/README.md) · [Proof audit](lean/logs/axioms.log) · [Earlier conditional draft](https://github.com/LetianCheng-Math/fermat-quadratic-fields/blob/6c7919c7986d0d8d4c492285e22a7430dc15586a/QuadraticFermat.pdf)
 
 This draft proposes a classification of solutions of $x^n+y^n=1$ with $xy\ne 0$ over all real and imaginary quadratic fields for $n\ge 4$. Up to exchanging the coordinates, the list is as follows.
 
 - For $n=4$ over $\mathbb{Q}(\sqrt{-7})$, the two coordinates are $(1+\sqrt{-7})/2$ and $(1-\sqrt{-7})/2$, with independent signs.
 - For $\gcd(n,6)=1$ over $\mathbb{Q}(\sqrt{-3})$, the coordinates are the two primitive sixth roots of unity.
 
-The new argument treats prime exponents $p\ge 17$. The small exponents use the classical results cited in the paper. The proof uses a spectral inequality already formalised in Lean. The deduction for quadratic fields is a written argument with finite computations. It has not been independently refereed or formalised in Lean.
+The new argument treats prime exponents $p\ge 17$. The small exponents use the classical results cited in the paper. The proof uses a spectral inequality already formalised in Lean. The deduction for quadratic fields is partially formalised. The draft has not been independently refereed.
+
+## Lean companion
+
+The [Lean project](lean/README.md) accompanies the paper. It proves that the listed families solve the equation and gives a [conditional reduction](lean/QuadraticFermat/Statement.lean) for the converse. The [local construction](lean/QuadraticFermat/Normalize.lean) covers every finite place of a quadratic field, including the ramified cases over 2 and 3. The [comparison](lean/QuadraticFermat/Assembly.lean) uses the resulting jet bounds, the spectral flag conditions and the signed stability estimate.
+
+Three inputs remain explicit in the [audit](lean/logs/axioms.log). They concern the classical small exponents, the global arithmetic and spectral construction, and the finite certificate proof. A [separate executable](lean/Replay.lean) checked all 943,784 rows of the finite search. Its [output](lean/logs/replay.log) records a computation outside the kernel.
 
 ## What changed
 

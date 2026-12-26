@@ -1,0 +1,25 @@
+p=17 limit=110 checked=754983
+p=19 limit=65 checked=159047
+p=23 limit=32 checked=19655
+p=29 limit=16 checked=2607
+p=31 limit=16 checked=2607
+p=37 limit=16 checked=2607
+p=41 limit=8 checked=379
+p=43 limit=8 checked=379
+p=47 limit=8 checked=379
+p=53 limit=8 checked=379
+p=59 limit=8 checked=379
+p=61 limit=4 checked=59
+p=67 limit=4 checked=59
+p=71 limit=4 checked=59
+p=73 limit=4 checked=59
+p=79 limit=4 checked=59
+p=83 limit=2 checked=11
+p=89 limit=2 checked=11
+p=97 limit=2 checked=11
+p=101 limit=2 checked=11
+p=103 limit=2 checked=11
+p=107 limit=2 checked=11
+p=109 limit=2 checked=11
+p=113 limit=2 checked=11
+Total 943784. Largest witness 311.
